@@ -15,6 +15,7 @@ import { assertAllowedFields } from './utils/requestValidation.js'
 import { authorizeRoles, requireAuthentication } from './middleware/authentication.js'
 
 const app = express()
+app.set('trust proxy', 1)
 const execFileAsync = promisify(execFile)
 const port = Number(process.env.PORT || 5000)
 const host = '0.0.0.0'
@@ -59,8 +60,8 @@ app.use(session({
   saveUninitialized: false,
   cookie: {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
+    secure: true,
+    sameSite: 'none',
     maxAge: 8 * 60 * 60 * 1000,
     path: '/',
   },
