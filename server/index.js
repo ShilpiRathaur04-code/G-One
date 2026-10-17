@@ -17,7 +17,7 @@ import { authorizeRoles, requireAuthentication } from './middleware/authenticati
 const app = express()
 const execFileAsync = promisify(execFile)
 const port = Number(process.env.PORT || 5000)
-const host = '127.0.0.1'
+const host = '0.0.0.0'
 const mongoUri = process.env.MONGODB_URI
 const sessionSecret = process.env.SESSION_SECRET
 const forecastScript = fileURLToPath(new URL('./forecasting/forecast.py', import.meta.url))
