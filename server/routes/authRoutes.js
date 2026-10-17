@@ -54,6 +54,9 @@ router.post('/signup', authRateLimit, async (request, response) => {
   const user = await User.create({ name, email, passwordHash, role })
   await regenerateSession(request)
   request.session.userId = user._id.toString()
+  await new Promise((resolve, reject) => {
+    request.session.save(error => error ? reject(error) : resolve())
+  })
   response.status(201).json({ success: true, user: publicUser(user) })
 })
 
@@ -80,6 +83,10 @@ router.post('/login', authRateLimit, async (request, response) => {
 
   await regenerateSession(request)
   request.session.userId = user._id.toString()
+  await new Promise((resolve, reject) => {
+    request.session.save(error => error ? reject(error) : resolve())
+  })
+
   response.json({ success: true, user: publicUser(user) })
 })
 
