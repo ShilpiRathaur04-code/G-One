@@ -18,7 +18,7 @@ function DonorManagement({ donors, search, setSearch, bloodFilter, setBloodFilte
     <div className="page-title"><div><span className="eyebrow">WORKSPACE / DONORS</span><h1>Donor network</h1><p>Donor records returned by the API for your account.</p></div>{canAddDonor && <button className="primary-button" onClick={onAddDonor}><Icon name="plus" size={17} /> Add donor</button>}</div>
     <div className="donor-summary">
       <div className="donor-hero"><div className="stat-icon tone-purple"><Icon name="users" size={20} /></div><strong>{donors.length.toLocaleString()}</strong><span>saved donor records</span><small>Returned by the API</small></div>
-      <div className="donor-groups">{['O+', 'A+', 'B+', 'AB+'].map(group => <div key={group}><span className="blood-type">{group}</span><strong>{donors.filter(donor => donor.blood === group).length}</strong><small>saved records</small></div>)}</div>
+      <div className="donor-groups">{bloodGroups.map(group => <div key={group}><span className="blood-type">{group}</span><strong>{donors.filter(donor => donor.blood === group).length}</strong><small>saved records</small></div>)}</div>
     </div>
     <section className="panel donor-list-panel">
       <div className="panel-heading"><div><h2>Donor list</h2><p>{filteredDonors.length} of {donors.length} saved records</p></div><span className="simulated-pill"><i /> API DATA</span></div>
