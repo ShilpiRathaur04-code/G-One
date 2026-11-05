@@ -11,7 +11,7 @@ npm install --prefix server
 npm start --prefix server
 ```
 
-The server reads `server/.env`. Copy `server/.env.example` if needed, set `MONGODB_URI`, and replace `SESSION_SECRET` with a random secret. Generate one with `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"`. Never commit `server/.env`. The API binds only to `127.0.0.1` on port `5000`; session cookies are `Secure` when `NODE_ENV=production`.
+The server reads `server/.env`. Copy `server/.env.example` if needed, set `MONGODB_URI`, and replace `SESSION_SECRET` with a random secret. Generate one with `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"`. Never commit `server/.env`. The API binds to `0.0.0.0`, using `PORT` when set and otherwise port `5000`. Express trusts one reverse-proxy hop so production secure session cookies work behind Render's TLS-terminating proxy.
 
 ## Routes
 
@@ -30,7 +30,7 @@ Login/signup attempts are rate-limited. CORS is restricted to the Vite developme
 
 ## Demand forecasting demonstration
 
-Install Python 3 and the package in `forecasting/requirements.txt`. The authenticated `GET /api/predictions/demand` route runs `forecasting/forecast.py` and returns a one-sample-week forecast from a scikit-learn `RandomForestRegressor`. Set `PYTHON_EXECUTABLE` in `server/.env` if the interpreter with scikit-learn installed is not the default (`python` on Windows, `python3` elsewhere). The model trains from `forecasting/data/synthetic_weekly_demand.csv`, containing 12 fictional weekly demand values per blood group. These values are synthetic examples only, not real hospital, donor, or blood-bank data; the results are not suitable for medical or emergency decisions. If the Python runtime or package is missing, the route responds with HTTP 503 and the frontend displays an unavailable state.
+Install Python 3 and the package in `forecasting/requirements.txt`. The authenticated `GET /api/predictions/demand` route runs `forecasting/forecast.py` and returns a one-sample-week forecast from a scikit-learn `RandomForestRegressor`. Set `PYTHON_EXECUTABLE` in `server/.env` if the interpreter with scikit-learn installed is not the default (`python` on Windows, `python3` elsewhere). The backend Docker image installs Python 3, pip, and every package in `forecasting/requirements.txt`, and configures the forecasting virtual environment as the script interpreter. Build it from the project root with `docker build -t g-one-backend ./server`. The model trains from `forecasting/data/synthetic_weekly_demand.csv`, containing 12 fictional weekly demand values per blood group. These values are synthetic examples only, not real hospital, donor, or blood-bank data; the results are not suitable for medical or emergency decisions. If the Python runtime or package is missing, the route responds with HTTP 503 and the frontend displays an unavailable state.
 
 The old `g-one-demo-profiles` localStorage entry is removed by the frontend on startup. Existing demo-only profiles are not migrated; users must register again. No password is stored in the browser.
 
